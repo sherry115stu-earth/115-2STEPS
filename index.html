@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小熊太空站 • 兩步驟加減</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#222656;font: bold 18px "Microsoft JhengHei","PingFang TC",sans-serif;background:radial-gradient(ellipse at 85% 5%,#504492,transparent 55%),linear-gradient(145deg,#101941,#23265f);min-height:100vh}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,#fff9 1px,transparent 2px) 0 0/91px 117px,radial-gradient(circle,#aacbfe88 1px,transparent 2px) 31px 20px/161px 77px;z-index:-1}
+main{max-width:1240px;margin:auto;padding:14px 3% 44px}header,nav,.line,.choices,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{color:white}header svg{width:98px;transform:rotate(-9deg)}h1{font-size:clamp(23px,3vw,38px);margin:0;letter-spacing:.07em}small{color:#9fe7ff;letter-spacing:.14em}#score{margin-left:auto;color:#ffe68d;font-size:23px}button,select{font:inherit;color:inherit;cursor:pointer;border:none;border-radius:16px;padding:12px 18px;background:white;touch-action:manipulation}button:active{transform:translateY(2px)}button:focus-visible,select:focus-visible{outline:4px solid #ffae37}nav{margin:10px 0 20px;color:white}select{color:#232655;flex:1;min-width:0}nav button{background:#393d77;border:1px solid #888dd1}#swap,.go{background:#ffd76c;color:#422c16;box-shadow:0 4px #da913c}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}section{background:#fff;border-radius:28px;padding:clamp(16px,2.1vw,32px);box-shadow:0 7px #10163866;min-width:0}section+section{background:#f6f5ff}.line{justify-content:space-between;color:#5347ad}.badge{background:#e9e6ff;padding:7px 13px;border-radius:12px}#story{font-size:clamp(23px,2.05vw,31px);margin:18px 0;line-height:1.95}mark{color:inherit;background:#fff0ad;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}z{display:inline-block;line-height:1;white-space:nowrap;font-family:"BiauKai","DFKai-SB","KaiTi","Noto Serif CJK TC",serif}z i{display:inline-flex;vertical-align:middle;position:relative;top:-.12em;flex-direction:column;align-items:center;justify-content:center;font:normal  .39em/1 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif;width:1.65em;padding-right:.53em;color:#454070}i span{display:block;height:1em}i b{position:absolute;right:-.03em;top:39%;font-size:1.06em}i b.dot{top:-.81em;right:.5em}.off i{display:none}strong{color:#5041bd;white-space:nowrap}
+#model{border-radius:19px;background:#ecf8ff;padding:17px;font-size:20px;color:#214976;line-height:1.75}.row{display:flex;align-items:center;gap:9px;margin:9px 0}.bar{display:flex;flex:1;min-width:0}.bar span{background:#8edde0;border:2px solid #fff;border-radius:10px;text-align:center;min-width:0}.bar .extra{background:#ffd285}.bar .third{background:#c9bcff}.track{display:flex;gap:8px;margin:15px 0}.track span{flex:1;height:9px;background:#dcd9f4;border-radius:9px}.track .on{background:#7660e7}.track .ok{background:#26b897}h2{margin:16px 0;font-size:clamp(22px,2vw,29px);line-height:1.7}.choices{align-items:stretch}.choices button{flex:1 1 160px;min-height:90px;font-size:clamp(21px,1.8vw,26px);line-height:1.65;border:2px solid #c9c4fa;box-shadow:0 4px #dcd7ff;padding:12px}.choices button:hover{border-color:#7360d8}.choices .right{background:#ccf6e9;border-color:#27a687}.choices .wrong{background:#fff1dc;border-color:#e89841}.choices button:disabled{opacity:1;cursor:default}#response{font-size:21px;line-height:1.75;margin:18px 0;color:#58459f}#response.win{color:#08755b}#response.retry{color:#975018}.go{width:100%;font-size:22px}.foot{justify-content:space-between;margin-top:16px;color:#cbcffa}.foot button{color:white;background:#ffffff18}.sum{padding:10px 0;border-top:2px dashed #dcd5ff;font-size:21px;line-height:1.7}.sum strong{display:block;font-size:26px}.spark{position:fixed;pointer-events:none;color:#ffc239;font-size:35px;animation:pop 1s forwards}@keyframes pop{to{transform:translate(var(--x),-150px) rotate(160deg);opacity:0}}@media(max-width:820px){.grid{grid-template-columns:1fr;gap:14px}header svg{width:62px}header{gap:6px}#score{font-size:17px}nav{gap:7px;font-size:16px;margin-bottom:13px}select{flex-basis:75%}nav button{flex:1;padding:10px}#story{margin:10px 0;line-height:1.8}.choices button{min-height:64px;flex-basis:130px}h2{margin:8px 0}.track{margin:10px 0}#model{padding:12px}small{font-size:12px}}@media(prefers-reduced-motion:reduce){.spark{display:none}}
+</style>
+<main><header><svg viewBox="0 0 120 113" aria-hidden="true"><path d="M29 108Q28 68 60 70T92 108" fill="white"/><rect x="42" y="91" width="36" height="15" rx="6" fill="#988cff"/><circle cx="54" cy="98" r="4" fill="#ffda72"/><circle cx="60" cy="48" r="46" fill="#e8faff"/><circle cx="60" cy="48" r="40" fill="#363778" stroke="#90dcee" stroke-width="4"/><g fill="#f4b975"><circle cx="35" cy="34" r="11"/><circle cx="85" cy="34" r="11"/><ellipse cx="60" cy="54" rx="32" ry="27"/></g><g fill="#39224a"><circle cx="47" cy="51" r="3.6"/><circle cx="73" cy="51" r="3.6"/><ellipse cx="60" cy="62" rx="12" ry="10" fill="#fff2d8"/><ellipse cx="60" cy="58" rx="4" ry="3"/><path d="M54 63q6 8 12 0" fill="none" stroke="#39224a" stroke-width="2"/></g><path d="M35 59h7m36 0h7" stroke="#fc8676" stroke-width="5" stroke-linecap="round"/><path d="M104 4l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#ffda63"/></svg>
+<div><h1>小熊太空站</h1><small>兩步驟加減法</small></div><div id="score" aria-live="polite"></div></header>
+<nav><label for="kind">題型</label><select id="kind"></select><button id="phon">注音 ✓</button><button id="swap">↻ 換一題</button></nav>
+<div class="grid"><section><div class="line"><span class="badge">🪐 讀一讀</span><span id="count"></span></div><div id="story"></div><div id="model"></div></section>
+<section id="panel"><div class="line"><span id="step"></span><span id="stars"></span></div><div class="track" id="track"></div><h2 id="ask"></h2><div class="choices" id="choices"></div><div id="response" role="status"></div><button hidden class="go" id="go"></button></section></div>
+<div class="foot"><button id="again">↺ 重做這一題</button><span id="mission"></span></div></main>
+<script>
+const $=id=>document.getElementById(id);
+const titles=['三樣合起來','買完剩多少','還差多少錢','先花掉再得到','連續送出','先得到再送出','比別人多，求總數','比別人少，求總數','已知多的，找少的再合計','已知少的，找多的再合計','連續比較三個人','先合起來，再比相差多少'];
+const names=[['小熊','小兔','小鹿','星星','顆'],['小貓','小狗','小羊','貼紙','張'],['小鹿','小熊','小兔','積木','個']];
+const nums=[[20,8,12],[35,9,14],[40,12,10]];
+const goods=[['玩具車','皮球',40,30,100,55],['童話書','畫筆',50,30,95,60],['果汁','蛋糕',20,35,70,45]];
+function build(k,j){
+let [a,b,c,item,u]=names[j],[x,y,w]=nums[j],s,f,t,why,end,first,last,model,answer;
+const calc=(p,op,q)=>[p,op,q,op==='＋'?p+q:p-q],add=(p,q)=>calc(p,'＋',q),sub=(p,q)=>calc(p,'－',q);
+const bar=(label,v,max=v.reduce((p,n)=>p+n),labels=v)=>'<div class="row">'+Z(label)+'<div class="bar">'+v.map((n,i)=>'<span class="'+['','extra','third'][i]+'" style="width:'+100*n/max+'%">'+labels[i]+'</span>').join('')+'</div></div>';
+const flow=(p,q,r)=>Z(p)+' → '+Z(q)+' → '+Z(r);
+if(k===10&&j===0){y=12;w=10;item='積木';u='個'} if(k===0){
+let [p,q,r,l,m,n,h]=[['蘋果','香蕉','糖果',15,20,10,'元'],['白花','紅花','黃花',15,25,20,'朵'],['紅球','白球','黃球',18,12,9,'個']][j];u=h;
+s=[j?'有'+p+l+u+'，':'小熊買了'+l+'元的蘋果，',j?q+m+u+'，':m+'元的香蕉，',j?r+n+u+'。':'又買了'+n+'元的糖果。',j?'一共有幾'+u+'？':'一共花了多少元？'];
+f=[p+'和'+q+'合起來',p+'比'+q+'多'];t=['再加上'+r,'再拿走'+r];first=add(l,m);last=add(first[3],n);why='先把前兩樣合起來。';end='三樣都要算進去。';model=()=>Z(p+'、'+q+'、'+r)+bar('',[l,m,n]);answer='一共';
+}else if(k===1||k===2){
+let [p,q,l,m,d,e]=goods[j],left=k===1,h=left?d:e;u='元';
+s=[a+'帶了'+h+'元，',(left?'買了':'想買')+l+'元的'+p+'和'+m+'元的'+q+'。',left?'還剩下多少元？':'還差多少元才夠？'];
+f=['兩樣共要多少錢','兩樣相差多少錢'];t=left?['從帶的錢扣掉花費','把花費加到帶的錢']:['從總價扣掉帶的錢','把帶的錢加到總價'];first=add(l,m);last=left?sub(h,l+m):sub(l+m,h);why='兩樣都要買，先把價錢加起來。';end=left?'帶的錢分成花掉的和剩下的。':'總價比較高，補上差的錢才夠。';model=()=>bar('帶了',[h],Math.max(h,l+m))+bar('總價',[l,m],Math.max(h,l+m));answer=left?'還剩':'還差';
+}else if(k===3){
+u='元';let [p,l,m,n]=[['冰淇淋',50,20,30],['果汁',45,18,25],['畫筆',62,30,15]][j];
+s=[a+'原有'+l+'元，','買'+p+'花了'+m+'元，','奶奶又給他'+n+'元。','現在'+a+'有多少元？'];f=['手上的錢變少','手上的錢變多'];t=['收到錢，錢變多','收到錢，錢變少'];first=sub(l,m);last=add(l-m,n);why='買東西要付錢。';end='奶奶給的錢要加回來。';model=()=>flow('原有'+l,'花掉'+m,'收到'+n);answer='現在有';
+}else if(k<6){
+let plus=k===5;
+s=[a+'有'+x+u+item+'，',plus?b+'送給'+a+y+u+'，':a+'送給'+b+y+u+'，',a+(plus?'再':'又')+'送給'+c+w+u+'。',a+'還有幾'+u+item+'？'];
+f=[a+(plus?'收到':'送出')+y+u,a+(plus?'送出':'收到')+y+u];t=[a+'的'+item+'變少',a+'的'+item+'變多'];first=(plus?add:sub)(x,y);last=sub(first[3],w);why='看清楚誰送給誰。'+(plus?b:a)+'是送出的人。';end='送給'+c+'後，'+a+'的'+item+'變少了。';model=()=>flow('原有'+x,(plus?'收到':'送出')+y,'送出'+w);answer='還有';
+ }else if(k===6&&j===0){
+u='元';s=['果汁一杯20元，','蛋糕比果汁貴15元。','買一杯果汁和一塊蛋糕，','一共要多少元？'];
+f=['蛋糕比較貴','果汁比較貴'];t=['兩樣的價錢合起來','只算多出的錢'];first=add(20,15);last=add(20,35);why='蛋糕的價錢比果汁多15元。';end='15元是相差的錢，蛋糕要35元。';answer='一共要';model=()=>bar('果汁',[20],35)+bar('蛋糕',[20,15]);
+}else if(k<11){
+let more=k===6||k===9||k===10&&j!==1,reverse=k===8||k===9||k===10,chain=k===10;
+let big=more?b:a,little=more?a:b;
+s=[a+'有'+x+u+item+'，',(reverse?a:b)+'比'+(reverse?b:a)+(more!==reverse?'多':'少')+y+u+'。'];
+first=(more?add:sub)(x,y);let v=first[3];
+f=[big+'比較多',little+'比較多'];why=big+'比'+little+'多'+y+u+'，要找'+b+'的數量。';
+if(chain){
+let up=j===0;s.push(b+'比'+c+(up?'少':'多')+w+u+'。',c+'有幾'+u+item+'？');last=(up?add:sub)(v,w);t=[c+'比'+b+(up?'多':'少'),c+'比'+b+(up?'少':'多')];end=c+'的長條比'+b+(up?'長':'短')+w+'格。';answer=c+'有';
+}else{
+s.push('兩人一共有幾'+u+item+'？');
+if(k===7&&j===2){a='小兔';b='小熊';u='顆';s=['小兔採了40顆蘋果，','小熊比小兔少採12顆。','兩人一共採了幾顆蘋果？'];f=['小兔比較多','小熊比較多'];why='小熊採得比較少，先找小熊採了幾顆。'}
+last=add(x,v);t=['把兩人的數量合起來','找兩人相差多少'];end='一共要算兩人的全部。'+y+u+'是相差的數量。';answer='兩人一共有';
+}
+model=(second,done)=>{
+let values=chain&&second?[v,last[3]]:[x,v],max=Math.max(...values);
+return values.map((n,i)=>{let base=i?values[i-1]:v,split=n>base ,known=i===0||i===1&&second&&!chain||done;
+return bar((chain&&second?[b,c]:[a,b])[i],split?[base,n-base]:[n],max,split?[i===0&&(!second||chain&&!done)?'？':base,'+'+(n-base)]:[known?n:'？'])}).join('')+Z(chain&&second?b+'和'+c+'相差'+w+u:a+'和'+b+'相差'+y+u);
+};if(chain)end=c+'比'+b+(j===0?'多':'少')+w+u+'，從'+b+'的數量開始算。';
+}else{
+let n=[23,52,37][j],v=x+y,larger=v>n;
+s=[a+'有'+x+u+item+'，','又得到'+y+u+'。',b+'有'+n+u+item+'。',j===1?b+'比'+a+'多幾'+u+'？':j===2?b+'比'+a+'少幾'+u+'？':'兩人相差幾'+u+'？'];
+f=[a+'的數量變多',a+'的數量變少'];t=['找長條多出的部分','把兩條全部加起來'];first=add(x,y);last=sub(Math.max(v,n),Math.min(v,n));why='先算出'+a+'現在有多少。';end='兩條從左邊對齊，用大的數減去小的數。';model=()=>bar(a,[x,y],Math.max(v,n))+bar(b,[n],Math.max(v,n));answer='相差';
+}
+return {s,f,t,why,end,first,last,model,answer,u};
+}
+const dict={};
+for(let pair of `一ㄧ 三ㄙㄢ 上ㄕㄤˋ 下ㄒㄧㄚˋ 了ㄌㄜ˙ 二ㄦˋ 人ㄖㄣˊ 什ㄕㄣˊ 他ㄊㄚ 付ㄈㄨˋ 任ㄖㄣˋ 你ㄋㄧˇ 來ㄌㄞˊ 個ㄍㄜˋ 做ㄗㄨㄛˋ 價ㄐㄧㄚˋ 元ㄩㄢˊ 先ㄒㄧㄢ 兔ㄊㄨˋ 全ㄑㄩㄢˊ 兩ㄌㄧㄤˇ 共ㄍㄨㄥˋ 具ㄐㄩˋ 再ㄗㄞˋ 冰ㄅㄧㄥ 出ㄔㄨ 分ㄈㄣ 別ㄅㄧㄝˊ 到ㄉㄠˋ 前ㄑㄧㄢˊ 剩ㄕㄥˋ 功ㄍㄨㄥ 加ㄐㄧㄚ 務ㄨˋ 原ㄩㄢˊ 去ㄑㄩˋ 又ㄧㄡˋ 句ㄐㄩˋ 合ㄏㄜˊ 同ㄊㄨㄥˊ 和ㄏㄢˋ 回ㄏㄨㄟˊ 在ㄗㄞˋ 型ㄒㄧㄥˊ 多ㄉㄨㄛ 夠ㄍㄡˋ 大ㄉㄚˋ 太ㄊㄞˋ 奶ㄋㄞˇ 好ㄏㄠˇ 始ㄕˇ 子ㄗ˙ 完ㄨㄢˊ 對ㄉㄨㄟˋ 小ㄒㄧㄠˇ 少ㄕㄠˇ 左ㄗㄨㄛˇ 差ㄔㄚ 已ㄧˇ 帶ㄉㄞˋ 幾ㄐㄧˇ 式ㄕˋ 張ㄓㄤ 後ㄏㄡˋ 得ㄉㄜˊ 從ㄘㄨㄥˊ 怎ㄗㄣˇ 思ㄙ˙ 想ㄒㄧㄤˇ 意ㄧˋ 懂ㄉㄨㄥˇ 成ㄔㄥˊ 手ㄕㄡˇ 才ㄘㄞˊ 扣ㄎㄡˋ 找ㄓㄠˇ 把ㄅㄚˇ 拿ㄋㄚˊ 掉ㄉㄧㄠˋ 換ㄏㄨㄢˋ 收ㄕㄡ 數ㄕㄨˋ 星ㄒㄧㄥ 是ㄕˋ 書ㄕㄨ 最ㄗㄨㄟˋ 有ㄧㄡˇ 木ㄇㄨˋ 本ㄅㄣˇ 朵ㄉㄨㄛˇ 東ㄉㄨㄥ 果ㄍㄨㄛˇ 格ㄍㄜˊ 案ㄢˋ 條ㄊㄧㄠˊ 棒ㄅㄤˋ 楚ㄔㄨˇ 樣ㄧㄤˋ 次ㄘˋ 步ㄅㄨˋ 比ㄅㄧˇ 汁ㄓ 求ㄑㄧㄡˊ 法ㄈㄚˇ 注ㄓㄨˋ 淇ㄑㄧˊ 淋ㄌㄧㄣˊ 清ㄑㄧㄥ 減ㄐㄧㄢˇ 熊ㄒㄩㄥˊ 狗ㄍㄡˇ 玩ㄨㄢˊ 現ㄒㄧㄢˋ 球ㄑㄧㄡˊ 用ㄩㄥˋ 畫ㄏㄨㄚˋ 白ㄅㄞˊ 的ㄉㄜ˙ 皮ㄆㄧˊ 相ㄒㄧㄤ 看ㄎㄢˋ 知ㄓ 短ㄉㄨㄢˇ 積ㄐㄧ 空ㄎㄨㄥ 站ㄓㄢˋ 童ㄊㄨㄥˊ 第ㄉㄧˋ 筆ㄅㄧˇ 答ㄉㄚˊ 算ㄙㄨㄢˋ 糕ㄍㄠ 糖ㄊㄤˊ 紅ㄏㄨㄥˊ 紙ㄓˇ 給ㄍㄟˇ 總ㄗㄨㄥˇ 續ㄒㄩˋ 羊ㄧㄤˊ 色ㄙㄜˋ 花ㄏㄨㄚ 蕉ㄐㄧㄠ 蘋ㄆㄧㄥˊ 蛋ㄉㄢˋ 補ㄅㄨˇ 西ㄒㄧ 要ㄧㄠˋ 計ㄐㄧˋ 試ㄕˋ 話ㄏㄨㄚˋ 誰ㄕㄟˊ 讀ㄉㄨˊ 變ㄅㄧㄢˋ 貓ㄇㄠ 買ㄇㄞˇ 費ㄈㄟˋ 貼ㄊㄧㄝ 走ㄗㄡˇ 起ㄑㄧˇ 車ㄔㄜ 較ㄐㄧㄠˋ 輪ㄌㄨㄣˊ 送ㄙㄨㄥˋ 這ㄓㄜˋ 連ㄌㄧㄢˊ 進ㄐㄧㄣˋ 選ㄒㄩㄢˇ 還ㄏㄞˊ 邊ㄅㄧㄢ 部ㄅㄨˋ 都ㄉㄡ 重ㄔㄨㄥˊ 量ㄌㄧㄤˋ 錢ㄑㄧㄢˊ 長ㄔㄤˊ 開ㄎㄞ 關ㄍㄨㄢ 音ㄧㄣ 顆ㄎㄜ 題ㄊㄧˊ 類ㄌㄟˋ 香ㄒㄧㄤ 驟ㄗㄡˋ 高ㄍㄠ 鹿ㄌㄨˋ 麼ㄇㄜ˙ 黃ㄏㄨㄤˊ 齊ㄑㄧˊ 各ㄍㄜˋ 杯ㄅㄟ 貴ㄍㄨㄟˋ 塊ㄎㄨㄞˋ 只ㄓˇ 採ㄘㄞˇ 哪ㄋㄚˇ 接ㄐㄧㄝ 著ㄓㄜ˙`.split(' '))dict[pair[0]]=pair.slice(1);
+function Z(str){return String(str).replace(/[一-龥]|\d+/g,(ch,pos,str)=>{
+if(/\d/.test(ch))return '<strong>'+ch+'</strong>';
+let p=dict[ch];if(!p)return ch;
+if(ch==='得'&&'想採'.includes(str[pos-1]))p='ㄉㄜ˙';
+if(ch==='奶'&&str[pos-1]==='奶')p='ㄋㄞ˙';
+if(ch==='一'&&str[pos-1]!=='第')p='共個步次塊樣'.includes(str[pos+1])?'ㄧˊ':'ㄧˋ';
+let tone=p.match(/[ˊˇˋ˙]/)?.[0]||'';
+return '<z>'+ch+'<i aria-hidden="true">'+[...p.replace(tone,'')].map(v=>'<span>'+v+'</span>').join('')+'<b class="'+(tone==='˙'?'dot':'')+'">'+tone+'</b></i></z>';
+})}
+let k=6,j,q,stage,won,order,total=0,completed=0,earned=0,bag=[],lastSeen={};
+const eq=([p,o,n,v],full=true)=>p+' '+o+' '+n+' ＝ '+(full?v:'？');
+function draw(){
+let {s,f,t,first,last,model,why,end,u,answer}=q,second=stage>=2,done=stage===4,calc=stage%2===1,idx=second?s.length-1:1;
+$('story').innerHTML=s.map((v,i)=>'<div>'+( !done&&(i===idx||second&&k===10&&i===2||!second&&k===0&&i===0)?'<mark>'+Z(v)+'</mark>':Z(v))+'</div>').join('');
+$('model').innerHTML=(done||calc||won||second?model(second,done):Z('先讀黃色的句子，再選一個答案。'))+(second?'<div class="sum">'+Z('第一步')+'<strong>'+eq(first)+'</strong></div>':'')+(done?'<div class="sum">'+Z('第二步')+'<strong>'+eq(last)+'</strong></div>':'');
+$('score').textContent='⭐ × '+total;
+$('mission').textContent='🚀 已完成 '+completed+' 題';
+$('step').innerHTML=Z(['想一想','選算式','再想一想','選算式','任務成功'][stage]);
+$('stars').textContent='⭐'.repeat(stage+(won?1:0))+'☆'.repeat(4-stage-(won?1:0));
+$('track').innerHTML=[0,1,2,3].map(i=>'<span class="'+(i<stage||i===stage&&won?'ok':i===stage?'on':'')+'"></span>').join('');
+$('choices').replaceChildren();$('response').className='';$('response').innerHTML='';$('go').hidden=!won&&!done;
+$('go').innerHTML=Z(done?'同類下一題':stage===3?'看答案':'下一步')+'  →';
+if(done){
+$('ask').innerHTML='🚀 '+Z(answer+last[3]+u+'！');
+$('response').innerHTML=Z('你完成了兩步驟！')+'<br>'+Z(why)+'<br>'+Z(end);return}
+let a=second?last:first;
+
+$('ask').innerHTML=Z(calc?(second?'第二步怎麼算？':'第一步怎麼算？'):second?'接著要怎麼想？':k===6&&j===0?'哪一樣比較貴？':k>=6&&k<=10?'誰的數量比較多？':k<=2?'先算什麼？':'這句話是什麼意思？');
+let choices=calc?[eq(a,false),second&&(k===1||k===2)?eq([a[2],a[1],a[0]],false):eq([a[0],a[1]==='＋'?'－':'＋',a[2]],false)]:second?t:f;
+[order,1-order].forEach(n=>{
+let btn=document.createElement('button');btn.innerHTML=calc?choices[n]:Z(choices[n]);btn.disabled=won;if(won&&!n)btn.className='right';
+btn.onclick=()=>{
+if(n){btn.className='wrong';$('response').className='retry';$('response').innerHTML='🐻 '+Z('再試一次！'+(second?end:why));return}
+won=true;if(stage>=earned){total++;earned++}if(stage===3&&!credited){completed++;credited=true}
+draw();burst();$('go').focus({preventScroll:true});$('go').scrollIntoView({block:'nearest'});
+};$('choices').append(btn)});
+if(won){$('response').className='win';$('response').innerHTML='⭐ '+Z(['讀懂了！','算對了！','想得好！','太棒了！'][stage])+(calc?'<br>'+eq(a)+' '+Z(u):Z(second?end:why))}
+}
+function burst(){let r=$('response').getBoundingClientRect();for(let i=0;i<10;i++){let e=document.createElement('span');e.className='spark';e.textContent='✦';e.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+r.top+'px;--x:'+(Math.random()*290-145)+'px;animation-delay:'+Math.random()*.15+'s';document.body.append(e);setTimeout(()=>e.remove(),1300)}}
+let credited=false;
+function reset(){stage=0;won=false;order=Math.random()<.5?1:0;draw();window.scrollTo(0,0)}
+function next(){
+if(!bag.length){bag=[0,1,2];do{for(let n=2;n;n--){let m=Math.floor(Math.random()*(n+1));[bag[n],bag[m]]=[bag[m],bag[n]]}}while(bag[2]===lastSeen[k])}
+j=lastSeen[k]=bag.pop();q=build(k,j);earned=0;credited=false;$('count').textContent='本輪 '+(3-bag.length)+' / 3';reset()}
+titles.forEach((v,i)=>$('kind').add(new Option(String(i+1).padStart(2,'0')+'　'+v,i)));
+$('kind').value=k;$('kind').onchange=()=>{k=+$('kind').value;bag=[];next()};
+$('swap').onclick=next;$('again').onclick=reset;
+$('go').onclick=()=>{if(stage===4)return next();stage++;won=false;order=Math.random()<.5?1:0;draw();if(stage===4)burst();if(innerWidth<=820)$(stage%2||stage===4?'model':'story').scrollIntoView({block:'start'})};
+$('phon').onclick=()=>{$('phon').textContent=document.body.classList.toggle('off')?'注音 關':'注音 ✓'};
+next();
+</script></html>
